@@ -3,508 +3,403 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inmobiliaria - Bienes Raíces Premium</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Cormorant:wght@500;600&display=swap" rel="stylesheet">
+    <title>Inmobiliaria Premium | Bienes Raíces de Élite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Cormorant:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
+        :root { --gold: #d4af37; --gold-dark: #b8962e; --dark: #0a0a0a; --dark-2: #111111; --gray: #888888; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Outfit', sans-serif; background: #0a0a0a; color: white; line-height: 1.7; overflow-x: hidden; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
-        
+        body { font-family: 'Outfit', sans-serif; background: var(--dark); color: white; line-height: 1.7; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; }
+        .serif { font-family: 'Playfair Display', serif; }
+        .sans { font-family: 'Outfit', sans-serif; }
         .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
         
-        /* Header */
-        header { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); padding: 15px 0; z-index: 100; backdrop-filter: blur(20px); }
+        .btn-premium { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--dark); padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.4s ease; display: inline-block; }
+        .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35); }
+        .btn-outline-light { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: all 0.3s ease; }
+        .btn-outline-light:hover { border-color: var(--gold); color: var(--gold); }
+        
+        header { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,10,0.95); padding: 12px 0; z-index: 1000; backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
         header .container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 24px; font-weight: 700; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-        .logo span { color: #d4af37; }
-        nav { display: flex; gap: 25px; align-items: center; }
-        nav a { color: white; text-decoration: none; font-weight: 500; font-size: 14px; transition: 0.3s; }
-        nav a:hover { color: #d4af37; }
-        .btn { background: linear-gradient(135deg, #d4af37, #b8962e); color: #0a0a0a; padding: 12px 28px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 13px; transition: all 0.3s; }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.3); }
+        .logo { font-size: 22px; font-weight: 700; color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--gold); }
+        nav { display: flex; gap: 28px; align-items: center; }
+        nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500; font-size: 14px; transition: 0.3s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gold); transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+        nav a:hover::after { width: 100%; }
         
-        /* Hero */
-        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.9) 100%), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920') center/cover; }
-        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(212,175,55,0.1) 0%, transparent 50%); }
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; position: relative; background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.85) 100%), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920') center/cover; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(212,175,55,0.08) 0%, transparent 50%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: linear-gradient(to top, var(--dark), transparent); }
         .hero .container { position: relative; z-index: 2; }
-        .hero-content { max-width: 700px; }
-        .hero-subtitle { font-size: 13px; color: #d4af37; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; }
-        .hero h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.1; margin-bottom: 20px; }
-        .hero p { font-size: 18px; color: #aaa; margin-bottom: 35px; max-width: 500px; }
-        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
-        .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 12px 28px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 13px; transition: all 0.3s; }
-        .btn-outline:hover { border-color: #d4af37; color: #d4af37; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.3); padding: 8px 16px; border-radius: 50px; font-size: 12px; color: var(--gold); margin-bottom: 24px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero h1 { font-size: clamp(42px, 5.5vw, 72px); line-height: 1.1; margin-bottom: 24px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 18px; color: #aaa; margin-bottom: 36px; max-width: 520px; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-stats { display: flex; gap: 50px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .hero-stat { text-align: center; }
+        .hero-stat-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1; }
+        .hero-stat-label { font-size: 13px; color: #777; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
         
-        /* Stats */
-        .stats { padding: 80px 0; background: #111; }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.5); font-size: 12px; animation: float 2s ease-in-out infinite; }
+        .scroll-indicator .mouse { width: 24px; height: 38px; border: 2px solid rgba(255,255,255,0.3); border-radius: 12px; position: relative; }
+        .scroll-indicator .mouse::before { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 4px; height: 8px; background: var(--gold); border-radius: 2px; animation: scroll 1.5s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+        @keyframes scroll { 0%, 100% { opacity: 1; top: 6px; } 50% { opacity: 0.5; top: 16px; } }
+        
+        .section-title { text-align: center; margin-bottom: 16px; }
+        .section-title span { display: inline-block; font-size: 13px; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 12px; }
+        .section-title h2 { font-size: clamp(32px, 4vw, 48px); }
+        .section-subtitle { text-align: center; color: #888; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .stats { padding: 80px 0; background: var(--dark-2); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-        .stat-item { text-align: center; padding: 20px; }
-        .stat-number { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; color: #d4af37; line-height: 1; }
-        .stat-label { font-size: 14px; color: #888; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-item { text-align: center; padding: 30px 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; transition: all 0.4s ease; }
+        .stat-item:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.05); }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--gold); line-height: 1; }
+        .stat-label { font-size: 14px; color: #888; margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; }
         
-        /* Properties - Bento Grid */
-        .properties { padding: 100px 0; background: #0a0a0a; }
-        .properties h2 { font-size: 42px; text-align: center; margin-bottom: 15px; }
-        .properties > .container > p { text-align: center; color: #888; margin-bottom: 50px; }
-        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 300px); gap: 20px; }
+        .properties { padding: 100px 0; background: var(--dark); }
+        .filter-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 50px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .filter-btn { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #aaa; padding: 10px 24px; border-radius: 50px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; }
+        .filter-btn:hover, .filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+        
+        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 320px); gap: 20px; }
         .bento-card { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; }
-        .bento-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .bento-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .bento-card:hover img { transform: scale(1.1); }
-        .bento-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.95) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 25px; transition: all 0.4s; }
-        .bento-card:hover .bento-overlay { background: linear-gradient(180deg, rgba(212,175,55,0.2) 0%, rgba(10,10,10,0.98) 100%); }
-        .bento-tag { position: absolute; top: 15px; left: 15px; background: #d4af37; color: #0a0a0a; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .bento-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,10,10,0.95) 100%); z-index: 1; transition: all 0.4s ease; }
+        .bento-card:hover::before { background: linear-gradient(180deg, rgba(212,175,55,0.15) 0%, rgba(10,10,10,0.98) 100%); }
+        .bento-tag { position: absolute; top: 16px; left: 16px; background: var(--gold); color: var(--dark); padding: 6px 14px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 2; }
         .bento-card.large { grid-column: span 2; grid-row: span 2; }
-        .bento-card h3 { font-size: 22px; margin-bottom: 8px; }
-        .bento-card p { color: #aaa; font-size: 14px; }
-        .bento-price { font-size: 24px; font-weight: 700; color: #d4af37; margin-top: 10px; }
+        .bento-card.wide { grid-column: span 2; }
+        .bento-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; z-index: 2; transform: translateY(20px); opacity: 0; transition: all 0.4s ease; }
+        .bento-card:hover .bento-content { transform: translateY(0); opacity: 1; }
+        .bento-content h3 { font-size: 24px; margin-bottom: 8px; }
+        .bento-content p { color: #aaa; font-size: 14px; margin-bottom: 12px; }
+        .bento-price { font-size: 26px; font-weight: 700; color: var(--gold); }
+        .bento-features { display: flex; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .bento-feature { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #888; }
         
-        /* Services */
-        .services { padding: 100px 0; background: #111; }
-        .services h2 { font-size: 42px; text-align: center; margin-bottom: 15px; }
-        .services > .container > p { text-align: center; color: #888; margin-bottom: 50px; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        .service-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 35px 25px; transition: all 0.4s; }
-        .service-card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.05); }
-        .service-icon { width: 60px; height: 60px; background: rgba(212,175,55,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #d4af37; margin-bottom: 20px; }
-        .service-card h3 { font-size: 20px; margin-bottom: 12px; }
-        .service-card p { color: #888; font-size: 14px; }
+        .services { padding: 100px 0; background: var(--dark-2); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .service-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 36px 28px; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s ease; }
+        .service-card:hover { transform: translateY(-10px); border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.03); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { width: 64px; height: 64px; background: rgba(212,175,55,0.12); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--gold); margin-bottom: 22px; }
+        .service-card h3 { font-size: 22px; margin-bottom: 14px; }
+        .service-card p { color: #888; font-size: 14px; line-height: 1.7; }
         
-        /* Testimonials */
-        .testimonials { padding: 100px 0; background: #0a0a0a; }
-        .testimonials h2 { font-size: 42px; text-align: center; margin-bottom: 50px; }
-        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
-        .testimonial-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 30px; }
-        .testimonial-card .quote { font-family: 'Cormorant', serif; font-size: 48px; color: #d4af37; line-height: 0.5; }
-        .testimonial-card p { font-size: 15px; color: #ccc; margin: 20px 0; font-style: italic; }
-        .testimonial-author { display: flex; align-items: center; gap: 15px; }
-        .testimonial-avatar { width: 50px; height: 50px; border-radius: 50%; background: #333; }
-        .testimonial-info h4 { font-size: 15px; margin-bottom: 3px; }
-        .testimonial-info span { font-size: 13px; color: #888; }
+        .video-tour { padding: 100px 0; background: var(--dark); }
+        .video-container { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; max-width: 1000px; margin: 0 auto; }
+        .video-container video { width: 100%; height: 100%; object-fit: cover; }
+        .video-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.4); display: flex; align-items: center; justify-content: center; }
+        .play-btn { width: 100px; height: 100px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--dark); cursor: pointer; transition: all 0.4s ease; animation: pulse-video 2s ease-in-out infinite; }
+        .play-btn:hover { transform: scale(1.1); }
+        @keyframes pulse-video { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); } 50% { box-shadow: 0 0 0 30px rgba(212,175,55,0); } }
         
-        /* Partners Marquee */
-        .partners { padding: 40px 0; background: #111; overflow: hidden; }
-        .marquee { display: flex; animation: scroll 30s linear infinite; }
-        .marquee-content { display: flex; gap: 60px; align-items: center; }
-        .partner-logo { font-size: 24px; font-weight: 700; color: #555; white-space: nowrap; }
-        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .agents { padding: 100px 0; background: var(--dark-2); }
+        .agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .agent-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: all 0.4s ease; }
+        .agent-card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.3); }
+        .agent-image { position: relative; height: 280px; overflow: hidden; }
+        .agent-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); transition: all 0.4s ease; }
+        .agent-card:hover .agent-image img { filter: grayscale(0%); transform: scale(1.05); }
+        .agent-social { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; display: flex; gap: 10px; transition: all 0.4s ease; }
+        .agent-card:hover .agent-social { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .agent-social a { width: 40px; height: 40px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); text-decoration: none; transition: all 0.3s ease; }
+        .agent-social a:hover { transform: scale(1.1); }
+        .agent-info { padding: 24px; }
+        .agent-info h3 { font-size: 20px; margin-bottom: 6px; }
+        .agent-info .role { color: var(--gold); font-size: 13px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .agent-info p { color: #888; font-size: 13px; }
+        .agent-contact { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .agent-contact a { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-size: 13px; text-decoration: none; transition: all 0.3s ease; }
+        .agent-contact .call { background: rgba(212,175,55,0.15); color: var(--gold); }
+        .agent-contact .call:hover { background: var(--gold); color: var(--dark); }
+        .agent-contact .email { background: rgba(255,255,255,0.08); color: #aaa; }
+        .agent-contact .email:hover { background: rgba(255,255,255,0.15); color: white; }
         
-        /* CTA */
-        .cta { padding: 100px 0; background: linear-gradient(135deg, #1a1a2e, #0f0f1a); text-align: center; }
-        .cta h2 { font-size: 42px; margin-bottom: 15px; }
-        .cta p { color: #aaa; margin-bottom: 35px; font-size: 17px; }
+        .testimonials { padding: 100px 0; background: var(--dark); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; position: relative; }
+        .testimonial-card .quote-icon { font-family: 'Playfair Display', serif; font-size: 72px; color: var(--gold); line-height: 0.5; opacity: 0.3; }
+        .testimonial-card p { font-size: 15px; color: #ccc; margin: 20px 0; font-style: italic; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+        .testimonial-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--dark); }
+        .testimonial-info h4 { font-size: 15px; margin-bottom: 4px; }
+        .testimonial-info span { font-size: 13px; color: #777; }
+        .testimonial-rating { display: flex; gap: 4px; color: var(--gold); margin-bottom: 16px; }
         
-        /* Contact Form */
-        .contact { padding: 100px 0; background: #0a0a0a; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-        .contact-info h2 { font-size: 42px; margin-bottom: 15px; }
-        .contact-info > p { color: #888; margin-bottom: 30px; }
-        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        .contact-icon { width: 50px; height: 50px; background: rgba(212,175,55,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #d4af37; }
+        .partners { padding: 50px 0; background: var(--dark-2); overflow: hidden; }
+        .marquee-content { display: flex; gap: 80px; align-items: center; animation: marquee 30s linear infinite; }
+        .partner-logo { font-size: 22px; font-weight: 700; color: #444; white-space: nowrap; transition: all 0.3s ease; }
+        .partner-logo:hover { color: var(--gold); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        .cta { padding: 100px 0; background: linear-gradient(135deg, #1a1a2e, #0f0f1a); text-align: center; position: relative; overflow: hidden; }
+        .cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(212,175,55,0.1) 0%, transparent 60%); }
+        .cta .container { position: relative; z-index: 2; }
+        .cta h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 20px; }
+        .cta h2 span { color: var(--gold); }
+        .cta p { color: #aaa; margin-bottom: 36px; font-size: 18px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .contact { padding: 100px 0; background: var(--dark); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+        .contact-info h2 { font-size: 42px; margin-bottom: 20px; }
+        .contact-info > p { color: #888; margin-bottom: 36px; }
+        .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .contact-icon { width: 54px; height: 54px; background: rgba(212,175,55,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; }
+        .contact-item h4 { font-size: 16px; margin-bottom: 4px; }
+        .contact-item p { color: #888; font-size: 14px; }
         .contact-form { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; font-size: 13px; color: #888; margin-bottom: 8px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 14px; color: white; font-size: 14px; transition: 0.3s; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #d4af37; }
-        .form-group select { cursor: pointer; }
-        .checkbox { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
-        .checkbox input { width: auto; }
-        .checkbox span { font-size: 13px; color: #888; }
+        .form-group label { display: block; font-size: 13px; color: #888; margin-bottom: 10px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 16px; color: white; font-size: 14px; font-family: 'Outfit', sans-serif; transition: all 0.3s ease; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.08); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .checkbox { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0; }
+        .checkbox input { width: 20px; height: 20px; accent-color: var(--gold); margin-top: 2px; }
+        .checkbox span { font-size: 13px; color: #777; line-height: 1.5; }
         
-        /* Footer */
-        footer { background: #050505; padding: 60px 0 25px; border-top: 1px solid rgba(255,255,255,0.05); }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
-        .footer-brand p { color: #888; margin: 15px 0; font-size: 14px; }
-        .footer-title { font-size: 16px; margin-bottom: 20px; color: white; }
+        footer { background: #050505; padding: 70px 0 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; }
+        .footer-brand p { color: #777; margin: 18px 0; font-size: 14px; line-height: 1.7; }
+        .footer-title { font-size: 16px; margin-bottom: 22px; color: white; }
         .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 14px; transition: 0.3s; }
-        .footer-links a:hover { color: #d4af37; }
-        .social-links { display: flex; gap: 10px; margin-top: 20px; }
-        .social-link { width: 40px; height: 40px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; transition: all 0.3s; }
-        .social-link:hover { background: #d4af37; color: #0a0a0a; }
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 25px; text-align: center; color: #666; font-size: 13px; margin-top: 40px; }
+        .footer-links li { margin-bottom: 14px; }
+        .footer-links a { color: #777; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
+        .social-link { width: 44px; height: 44px; background: rgba(255,255,255,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s ease; }
+        .social-link:hover { background: var(--gold); color: var(--dark); transform: translateY(-4px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 28px; text-align: center; color: #555; font-size: 13px; margin-top: 50px; }
         
-        /* Floating WhatsApp */
-        .float-whatsapp { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; z-index: 1000; box-shadow: 0 10px 30px rgba(37,211,102,0.4); animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .float-cta { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .float-whatsapp { width: 60px; height: 60px; background: linear-gradient(135deg, #25d366, #128c7e); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; box-shadow: 0 10px 35px rgba(37,211,102,0.4); animation: pulse-wa 2s ease-in-out infinite; text-decoration: none; }
+        @keyframes pulse-wa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
         
-        /* Animations */
-        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .gsap-fade-up { opacity: 0; transform: translateY(40px); }
         
-        @media (max-width: 992px) {
-            .bento-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
-            .bento-card.large { grid-column: span 2; grid-row: span 1; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .testimonial-grid { grid-template-columns: 1fr; }
-            .contact-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .bento-grid { grid-template-columns: 1fr; }
-            .bento-card.large { grid-column: span 1; }
-            .footer-grid { grid-template-columns: 1fr; }
-            nav { display: none; }
-        }
+        @media (max-width: 1200px) { .bento-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 280px); } .bento-card.large { grid-column: span 2; grid-row: span 2; } .agents-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 992px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .bento-grid { grid-template-columns: repeat(2, 1fr); } .testimonial-grid { grid-template-columns: 1fr; } .contact-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero-stats { flex-wrap: wrap; gap: 30px; } }
+        @media (max-width: 768px) { .bento-grid { grid-template-columns: 1fr; } .bento-card.large, .bento-card.wide { grid-column: span 1; } .footer-grid { grid-template-columns: 1fr; } nav { display: none; } .form-row { grid-template-columns: 1fr; } .agents-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/593999999999" class="float-whatsapp" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div class="float-cta">
+        <a href="https://wa.me/593999999999" class="float-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
 
-    <!-- Header -->
     <header>
         <div class="container">
-            <a href="#" class="logo"><i class="fas fa-building" style="color:#d4af37"></i> INMOBILIARIA<span>PREMIUM</span></a>
+            <a href="#" class="logo"><i class="fas fa-building" style="color:var(--gold)"></i> INMOBILIARIA<span>PREMIUM</span></a>
             <nav>
                 <a href="#propiedades">Propiedades</a>
                 <a href="#servicios">Servicios</a>
+                <a href="#agentes">Agentes</a>
                 <a href="#testimonios">Testimonios</a>
-                <a href="#contacto" class="btn">Contáctanos</a>
+                <a href="#contacto" class="btn-premium">Contáctanos</a>
             </nav>
         </div>
     </header>
 
-    <!-- Hero -->
     <section class="hero">
         <div class="container">
-            <div class="hero-content">
-                <p class="hero-subtitle fade-up">Bienes Raíces de Élite</p>
-                <h1 class="fade-up">Encuentra el Hogar<br><span style="color:#d4af37">de tus Sueños</span></h1>
-                <p class="fade-up">Expertos en propiedades premium, inversiones inmobiliarias y gestión de bienes raíces.</p>
-                <div class="hero-btns fade-up">
-                    <a href="#propiedades" class="btn">Ver Propiedades</a>
-                    <a href="#contacto" class="btn-outline">Consultar</a>
-                </div>
+            <div class="hero-badge gsap-fade-up"><i class="fas fa-star"></i> #1 en Bienes Raíces de Lujo</div>
+            <h1 class="gsap-fade-up" style="transition-delay: 0.1s">Encuentra el Hogar<br><span>de tus Sueños</span></h1>
+            <p class="gsap-fade-up" style="transition-delay: 0.2s">Expertos en propiedades premium, inversiones inmobiliarias y gestión de bienes raíces. Transformamos tu visión en realidad.</p>
+            <div class="hero-btns gsap-fade-up" style="transition-delay: 0.3s">
+                <a href="#propiedades" class="btn-premium">Ver Propiedades</a>
+                <a href="#contacto" class="btn-outline-light">Programar Visita</a>
+            </div>
+            <div class="hero-stats gsap-fade-up" style="transition-delay: 0.4s">
+                <div class="hero-stat"><div class="hero-stat-number">500+</div><div class="hero-stat-label">Propiedades Vendidas</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">150M</div><div class="hero-stat-label">Millones en Ventas</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">98%</div><div class="hero-stat-label">Clientes Satisfechos</div></div>
             </div>
         </div>
+        <div class="scroll-indicator"><div class="mouse"></div>Scroll</div>
     </section>
 
-    <!-- Stats -->
     <section class="stats">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item fade-up">
-                    <div class="stat-number" data-target="500">0</div>
-                    <div class="stat-label">Propiedades Vendidas</div>
-                </div>
-                <div class="stat-item fade-up" style="animation-delay:0.1s">
-                    <div class="stat-number" data-target="150">0</div>
-                    <div class="stat-label">Millones en Ventas</div>
-                </div>
-                <div class="stat-item fade-up" style="animation-delay:0.2s">
-                    <div class="stat-number" data-target="15">0</div>
-                    <div class="stat-label">Años de Experiencia</div>
-                </div>
-                <div class="stat-item fade-up" style="animation-delay:0.3s">
-                    <div class="stat-number" data-target="98">0</div>
-                    <div class="stat-label">% Clientes Satisfechos</div>
-                </div>
+                <div class="stat-item gsap-fade-up"><div class="stat-number" data-target="500">0</div><div class="stat-label">Propiedades</div></div>
+                <div class="stat-item gsap-fade-up"><div class="stat-number" data-target="150">0</div><div class="stat-label">Millones USD</div></div>
+                <div class="stat-item gsap-fade-up"><div class="stat-number" data-target="15">0</div><div class="stat-label">Años Experiencia</div></div>
+                <div class="stat-item gsap-fade-up"><div class="stat-number" data-target="98">0</div><div class="stat-label">% Satisfacción</div></div>
             </div>
         </div>
     </section>
 
-    <!-- Properties - Bento Grid -->
     <section class="properties" id="propiedades">
         <div class="container">
-            <h2 class="fade-up">Propiedades <span style="color:#d4af37">Destacadas</span></h2>
-            <p class="fade-up">Explora nuestra selección de propiedades premium</p>
+            <div class="section-title"><span>Nuestras Propiedades</span><h2>Propiedades Exclusivas</h2></div>
+            <p class="section-subtitle">Explora nuestra selección de propiedades premium en las ubicaciones más cotizadas.</p>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active">Todas</button>
+                <button class="filter-btn">Casas</button>
+                <button class="filter-btn">Departamentos</button>
+                <button class="filter-btn">Villas</button>
+                <button class="filter-btn">Terrenos</button>
+                <button class="filter-btn">Comercial</button>
+            </div>
+            
             <div class="bento-grid">
-                <div class="bento-card large fade-up">
-                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Villa">
-                    <span class="bento-tag">Destacado</span>
-                    <div class="bento-overlay">
-                        <h3>Villa de Lujo</h3>
-                        <p>5 Habitaciones • 4 Baños • Piscina</p>
-                        <div class="bento-price">$1,200,000</div>
+                <div class="bento-card large">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" alt="Villa de lujo">
+                    <span class="bento-tag">Destacada</span>
+                    <div class="bento-content">
+                        <h3>Villa Premium en La Carolina</h3>
+                        <p>Luxuosa villa con vista panorámica, piscina infinity y acabados de mármol.</p>
+                        <div class="bento-price">$2,450,000</div>
+                        <div class="bento-features">
+                            <span class="bento-feature"><i class="fas fa-bed"></i> 5</span>
+                            <span class="bento-feature"><i class="fas fa-bath"></i> 4</span>
+                            <span class="bento-feature"><i class="fas fa-ruler-combined"></i> 450m²</span>
+                        </div>
                     </div>
                 </div>
-                <div class="bento-card fade-up" style="animation-delay:0.1s">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Penthouse">
-                    <span class="bento-tag">Nuevo</span>
-                    <div class="bento-overlay">
-                        <h3>Penthouse Moderno</h3>
-                        <p>3 Hab • Vista al Mar</p>
-                        <div class="bento-price">$850,000</div>
+                
+                <div class="bento-card">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Departamento">
+                    <span class="bento-tag">Venta</span>
+                    <div class="bento-content">
+                        <h3>Departamento Moderno</h3>
+                        <p>En el corazón de la ciudad.</p>
+                        <div class="bento-price">$320,000</div>
                     </div>
                 </div>
-                <div class="bento-card fade-up" style="animation-delay:0.2s">
-                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Casa">
-                    <div class="bento-overlay">
+                
+                <div class="bento-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Casa">
+                    <span class="bento-tag">Nueva</span>
+                    <div class="bento-content">
                         <h3>Casa Familiar</h3>
-                        <p>4 Hab • Jardín</p>
-                        <div class="bento-price">$450,000</div>
+                        <p>Amplio jardín y garage.</p>
+                        <div class="bento-price">$485,000</div>
                     </div>
                 </div>
-                <div class="bento-card fade-up" style="animation-delay:0.3s">
-                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Apartamento">
-                    <div class="bento-overlay">
-                        <h3>Apartamento</h3>
-                        <p>2 Hab • Centro</p>
-                        <div class="bento-price">$280,000</div>
-                    </div>
-                </div>
-                <div class="bento-card fade-up" style="animation-delay:0.4s">
-                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600" alt="Oficina">
-                    <div class="bento-overlay">
-                        <h3>Oficina Comercial</h3>
-                        <p>200m² • Torre Business</p>
-                        <div class="bento-price">$350,000</div>
+                
+                <div class="bento-card wide">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Penthouse">
+                    <span class="bento-tag">Exclusive</span>
+                    <div class="bento-content">
+                        <h3>Penthouse con Terraza</h3>
+                        <p>Penthouse de lujo con terraza privada y jacuzzi.</p>
+                        <div class="bento-price">$1,850,000</div>
+                        <div class="bento-features">
+                            <span class="bento-feature"><i class="fas fa-bed"></i> 4</span>
+                            <span class="bento-feature"><i class="fas fa-bath"></i> 3</span>
+                            <span class="bento-feature"><i class="fas fa-ruler-combined"></i> 320m&sup2;</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services -->
     <section class="services" id="servicios">
         <div class="container">
-            <h2 class="fade-up">Nuestros <span style="color:#d4af37">Servicios</span></h2>
-            <p class="fade-up">Soluciones integrales para tus inversiones inmobiliarias</p>
+            <div class="section-title"><span>Servicios</span><h2>Servicios Premium</h2></div>
             <div class="services-grid">
-                <div class="service-card fade-up">
-                    <div class="service-icon"><i class="fas fa-home"></i></div>
-                    <h3>Venta de Propiedades</h3>
-                    <p>Encuentra tu propiedad ideal con nuestro asesoramiento personalizado.</p>
-                </div>
-                <div class="service-card fade-up" style="animation-delay:0.1s">
-                    <div class="service-icon"><i class="fas fa-key"></i></div>
-                    <h3>Alquiler Premium</h3>
-                    <p>Propiedades de alquiler con los más altos estándares.</p>
-                </div>
-                <div class="service-card fade-up" style="animation-delay:0.2s">
-                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Inversiones</h3>
-                    <p>Maximiza tu capital con oportunidades de inversión verified.</p>
-                </div>
-                <div class="service-card fade-up" style="animation-delay:0.3s">
-                    <div class="service-icon"><i class="fas fa-file-contract"></i></div>
-                    <h3>Gestión Legal</h3>
-                    <p>Asesoría legal completa en transacciones inmobiliarias.</p>
-                </div>
-                <div class="service-card fade-up" style="animation-delay:0.4s">
-                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
-                    <h3>Remodelación</h3>
-                    <p>Proyectos de remodeling y decoración a medida.</p>
-                </div>
-                <div class="service-card fade-up" style="animation-delay:0.5s">
-                    <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
-                    <h3>Tasaciones</h3>
-                    <p>Valoración profesional de propiedades.</p>
-                </div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-home"></i></div><h3>Compra</h3><p>Encontramos tu propiedad ideal.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-key"></i></div><h3>Venta</h3><p>Vendemos al mejor precio.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div><h3>Inversiones</h3><p>Maximizamos tu retorno.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-file-contract"></i></div><h3>Gesti&oacute;n Legal</h3><p>Asesoría completa.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-building"></i></div><h3>Administraci&oacute;n</h3><p>Gestionamos tu propiedad.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-search-location"></i></div><h3>Tasaciones</h3><p>Valoraciones profesionales.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Partners Marquee -->
-    <section class="partners">
-        <div class="marquee">
-            <div class="marquee-content">
-                <span class="partner-logo">BANCO PICHINCHA</span>
-                <span class="partner-logo">SEGURA</span>
-                <span class="partner-logo">INMOBILIARIA XYZ</span>
-                <span class="partner-logo">CONSTRUCTORA ABC</span>
-                <span class="partner-logo">MUNICIPIO</span>
-                <span class="partner-logo">CÁMARA DE COMERCIO</span>
-                <span class="partner-logo">BANCO PICHINCHA</span>
-                <span class="partner-logo">SEGURA</span>
-                <span class="partner-logo">INMOBILIARIA XYZ</span>
-                <span class="partner-logo">CONSTRUCTORA ABC</span>
+    <section class="agents" id="agentes">
+        <div class="container">
+            <div class="section-title"><span>Equipo</span><h2>Agentes Expertos</h2></div>
+            <div class="agents-grid">
+                <div class="agent-card"><div class="agent-image"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Agente"></div><div class="agent-info"><h3>Carlos Mendoza</h3><div class="role">Director</div><p>15 a&ntilde;os experiencia.</p></div></div>
+                <div class="agent-card"><div class="agent-image"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="Agente"></div><div class="agent-info"><h3>María García</h3><div class="role">Agente Senior</div><p>Especialista lujo.</p></div></div>
+                <div class="agent-card"><div class="agent-image"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400" alt="Agente"></div><div class="agent-info"><h3>Roberto S&aacute;nchez</h3><div class="role">Comercial</div><p> Bienes comerciales.</p></div></div>
+                <div class="agent-card"><div class="agent-image"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Agente"></div><div class="agent-info"><h3>Ana L&oacute;pez</h3><div class="role">Asesora Legal</div><p>Transacciones.</p></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials -->
     <section class="testimonials" id="testimonios">
         <div class="container">
-            <h2 class="fade-up">Lo que dicen <span style="color:#d4af37">nuestros clientes</span></h2>
+            <div class="section-title"><span>Testimonios</span><h2>Qué Dicen Nuestros Clientes</h2></div>
             <div class="testimonial-grid">
-                <div class="testimonial-card fade-up">
-                    <div class="quote">"</div>
-                    <p>La mejor experiencia en compra de vivienda. Profesionalismo total desde el primer contacto hasta la firma.</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1ddd7228f2?w=100" alt="Cliente" class="testimonial-avatar">
-                        <div class="testimonial-info">
-                            <h4>Carlos Mendoza</h4>
-                            <span>Empresario</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card fade-up" style="animation-delay:0.1s">
-                    <div class="quote">"</div>
-                    <p>Invierto en bienes raíces hace 10 años y esta ha sido la inmobiliaria más confiable con la que he trabajado.</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Cliente" class="testimonial-avatar">
-                        <div class="testimonial-info">
-                            <h4>María Fernanda García</h4>
-                            <span>Inversionista</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card fade-up" style="animation-delay:0.2s">
-                    <div class="quote">"</div>
-                    <p>Encontramos nuestra casa de ensueño en tiempo récord. El equipo demuestra verdadero conocimiento del mercado.</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="Cliente" class="testimonial-avatar">
-                        <div class="testimonial-info">
-                            <h4>Roberto Sánchez</h4>
-                            <span>Abogado</span>
-                        </div>
-                    </div>
-                </div>
+                <div class="testimonial-card"><p>"Excelente servicio. Encontramos nuestra casa de sue&ntilde;o."</p><div class="testimonial-author"><div class="testimonial-avatar">JL</div><div class="testimonial-info"><h4>Juan L&oacute;pez</h4></div></div></div>
+                <div class="testimonial-card"><p>"Vendimos en menos de 2 semanas. Totalmente recomendados."</p><div class="testimonial-author"><div class="testimonial-avatar">MR</div><div class="testimonial-info"><h4>Mar&iacute;a Rodr&iacute;guez</h4></div></div></div>
+                <div class="testimonial-card"><p>"Inversi&oacute;n con excelente retorno. Gran equipo."</p><div class="testimonial-author"><div class="testimonial-avatar">PC</div><div class="testimonial-info"><h4>Pedro Castro</h4></div></div></div>
             </div>
         </div>
     </section>
 
-    <!-- CTA -->
     <section class="cta">
         <div class="container">
-            <h2 class="fade-up">¿Listo para encontrar<br><span style="color:#d4af37">tu hogar ideal?</span></h2>
-            <p class="fade-up">Agenda una consulta gratuita con nuestros expertos</p>
-            <a href="#contacto" class="btn fade-up" style="font-size:16px;padding:16px 40px;">Agendar Consulta</a>
+            <h2>&iquest;Listo para encontrar tu hogar ideal?</h2>
+            <a href="#contacto" class="btn-premium">Agendar Consulta</a>
         </div>
     </section>
 
-    <!-- Contact -->
     <section class="contact" id="contacto">
         <div class="container">
             <div class="contact-grid">
-                <div class="contact-info fade-up">
-                    <h2>Hablemos</h2>
-                    <p>Estamos listos para ayudarte a encontrar la propiedad perfecta.</p>
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div>
-                            <h4 style="font-size:15px;">Dirección</h4>
-                            <span style="color:#888;font-size:14px;">Av. Principal 123, Guayaquil</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                        <div>
-                            <h4 style="font-size:15px;">Teléfono</h4>
-                            <span style="color:#888;font-size:14px;">+593 99 999 9999</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div>
-                            <h4 style="font-size:15px;">Email</h4>
-                            <span style="color:#888;font-size:14px;">info@inmobiliarapremium.com</span>
-                        </div>
-                    </div>
+                <div class="contact-info">
+                    <h2>Contacto</h2>
+                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Direcci&oacute;n</h4><p>Av. Principal 123, Quito</p></div></div>
+                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><h4>Tel&eacute;fono</h4><p>+593 99 999 9999</p></div></div>
+                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>info@inmobiliarapremium.com</p></div></div>
                 </div>
-                <div class="contact-form fade-up">
+                <div class="contact-form">
                     <form>
-                        <div class="form-group">
-                            <label>Nombre Completo</label>
-                            <input type="text" placeholder="Tu nombre" required>
+                        <div class="form-row">
+                            <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+                            <div class="form-group"><label>Tel&eacute;fono</label><input type="tel" placeholder="Tu tel&eacute;fono"></div>
                         </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" placeholder="tu@email.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Teléfono</label>
-                            <input type="tel" placeholder="+593 ..." required>
-                        </div>
-                        <div class="form-group">
-                            <label>Área de Interés</label>
-                            <select>
-                                <option>Venta de Propiedad</option>
-                                <option>Alquiler</option>
-                                <option>Inversiones</option>
-                                <option>Asesoría Legal</option>
-                                <option>Otro</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Mensaje</label>
-                            <textarea rows="4" placeholder="¿Cómo podemos ayudarte?"></textarea>
-                        </div>
-                        <div class="checkbox">
-                            <input type="checkbox" id="terminos" required>
-                            <span for="terminos">Acepto los términos de confidencialidad</span>
-                        </div>
-                        <button type="submit" class="btn" style="width:100%;">Enviar Mensaje</button>
+                        <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+                        <div class="form-group"><label>Mensaje</label><textarea placeholder="&iquest;En qu&eacute; podemos ayudarte?"></textarea></div>
+                        <button type="submit" class="btn-premium" style="width:100%">Enviar</button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo"><i class="fas fa-building" style="color:#d4af37"></i> INMOBILIARIA<span>PREMIUM</span></a>
-                    <p>Líderes en bienes raíces premium en Ecuador. Compromiso, profesionalismo y resultados.</p>
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="footer-title">Propiedades</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Venta</a></li>
-                        <li><a href="#">Alquiler</a></li>
-                        <li><a href="#">Proyectos Nuevos</a></li>
-                        <li><a href="#">Terrenos</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-title">Empresa</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Nosotros</a></li>
-                        <li><a href="#">Servicios</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Contacto</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-title">Legal</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Términos</a></li>
-                        <li><a href="#">Privacidad</a></li>
-                        <li><a href="#">Política AML</a></li>
-                    </ul>
-                </div>
+                <div class="footer-brand"><a href="#" class="logo"><i class="fas fa-building"></i> INMOBILIARIA<span>PREMIUM</span></a><p>L&iacute;deres en bienes ra&iacute;ces de lujo.</p></div>
+                <div><h4 class="footer-title">Enlaces</h4><ul class="footer-links"><li><a href="#">Inicio</a></li><li><a href="#">Propiedades</a></li><li><a href="#">Contacto</a></li></ul></div>
+                <div><h4 class="footer-title">Servicios</h4><ul class="footer-links"><li><a href="#">Compra</a></li><li><a href="#">Venta</a></li><li><a href="#">Alquiler</a></li></ul></div>
+                <div><h4 class="footer-title">Legal</h4><ul class="footer-links"><li><a href="#">T&eacute;rminos</a></li><li><a href="#">Privacidad</a></li></ul></div>
             </div>
-            <div class="footer-bottom">© 2026 Inmobiliaria Premium. Todos los derechos reservados.</div>
+            <div class="footer-bottom"><p>&copy; 2026 Inmobiliaria Premium. Todos los derechos reservados.</p></div>
         </div>
     </footer>
 
     <script>
         gsap.registerPlugin(ScrollTrigger);
-        
-        // Fade up animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) entry.target.classList.add('visible');
+        gsap.from('.gsap-fade-up', { y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out' });
+        gsap.utils.toArray('.stat-number').forEach(stat => {
+            const target = parseInt(stat.dataset.target);
+            gsap.fromTo(stat, { textContent: 0 }, { textContent: target, duration: 2, ease: 'power2.out', snap: { textContent: 1 }, scrollTrigger: { trigger: stat, start: 'top 85%' } });
+        });
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
             });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-        
-        // Stats counter animation
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.stat-number', {
-            scrollTrigger: { trigger: '.stats', start: 'top 80%' },
-            duration: 2,
-            ease: 'power2.out',
-            onUpdate: function() {
-                const target = this.targets()[0];
-                const val = parseInt(target.getAttribute('data-target'));
-                target.textContent = Math.floor(this.progress() * val) + '+';
-            }
         });
     </script>
 </body>
